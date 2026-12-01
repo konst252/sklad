@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <title>Учёт комплектующих</title>
+    <meta name="application-name" content="Склад">
+    <meta name="description" content="Учёт комплектующих, закупок, рецептур и сборки наборов">
+    <meta name="theme-color" content="#059669">
+    <meta name="msapplication-TileColor" content="#059669">
+    
+    <!-- Иконки для мобильных и десктопных браузеров -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+">
+    <link id="shortcut-icon" rel="shortcut icon" type="image/png" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+">
+    <link id="icon-192" rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+">
+    
+    <!-- Ярлык для экрана «Домой» на iPhone / iPad (автоматически конвертируется в PNG 180×180) -->
+    <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+">
+    <link id="apple-touch-icon-pre" rel="apple-touch-icon-precomposed" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Склад">
+    
+    <!-- Манифест для ярлыка на Android, ПК и GitHub Pages -->
+    <link id="app-manifest" rel="manifest" href='data:application/manifest+json,{"name":"Учёт комплектующих","short_name":"Склад","display":"standalone","background_color":"#f8fafc","theme_color":"#059669","icons":[{"src":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNSIgZmlsbD0iIzA1OTY2OSIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0zNzEuMSAyMDAuN2wtOTYtNjRjLTUuNi0zLjctMTIuNi0zLjctMTguMiAwbC05NiA2NGMtNi4xIDQuMS05LjkgMTAuOS05LjkgMTguM3YxMTZjMCA3LjQgMy44IDE0LjIgOS45IDE4LjNsOTYgNjRjMi44IDEuOSA2IDIuOCA5LjEgMi44czYuMy0wLjkgOS4xLTIuOGw5Ni02NGM2LjEtNC4xIDkuOS0xMC45IDkuOS0xOC4zdi0xMTZjMC03LjQtMy44LTE0LjItOS45LTE4LjN6bS0xMTUuMS00MGw3MC41IDQ3LTcwLjUgNDctNzAuNS00NyA3MC41LTQ3em0tODAgMTY1Ljd2LTc5LjRsNzAgNDYuN3Y3OS40bC03MC00Ni43em0xNjAgMGwtNzAgNDYuN3YtNzkuNGw3MC00Ni43djc5LjR6Ii8+PC9zdmc+","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}]}'>
+    
+    <!-- Подключаем Tailwind CSS для стилей -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Подключаем иконки Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        .hide-scrollbars::-webkit-scrollbar { display: none; }
+        .hide-scrollbars { -ms-overflow-style: none; scrollbar-width: none; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+        .animate-fade-in-up { animation: fadeInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        @keyframes popIn { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .animate-pop-in { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans pb-24 md:pb-8 selection:bg-emerald-200 min-h-screen flex flex-col">
+
+    <!-- Шапка -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white shadow-sm shrink-0">
+                    <i class="ph-bold ph-package text-xl"></i>
+                </div>
+                <h1 class="text-lg sm:text-xl font-bold text-slate-800 truncate">Учёт комплектующих</h1>
+            </div>
+            <!-- Кнопка добавления ярлыка на экран телефона/ПК (скрывается, если уже запущено с ярлыка) -->
+            <button id="install-pwa-btn" onclick="handleInstallClick()" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 border border-emerald-200 shrink-0">
+                <i class="ph-bold ph-device-mobile text-sm"></i> Ярлык
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контент (Контейнеры вкладок) -->
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-8 w-full flex-1">
+        
+        <!-- Напоминание о бэкапе (появляется только если есть несохраненные изменения) -->
+        <div id="backup-reminder" class="hidden mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm animate-fade-in">
+            <div class="flex items-center gap-4 text-amber-900">
+                <div class="p-2 bg-amber-100 rounded-full text-amber-600 shrink-0">
+                    <i class="ph-bold ph-warning-circle text-2xl"></i>
+                </div>
+                <div>
+                    <div class="font-bold text-base">Не забудьте сохранить копию!</div>
+                    <div class="text-sm opacity-90">Вы внесли изменения. Рекомендуем скачать свежий резервный файл.</div>
+                </div>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto shrink-0">
+                <button onclick="exportData()" class="flex-1 sm:flex-none px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2"><i class="ph-bold ph-download-simple text-lg"></i> Скачать</button>
+                <button onclick="dismissBackupReminder()" class="p-2.5 text-amber-700 hover:bg-amber-200 bg-amber-100 rounded-xl transition-colors flex items-center justify-center"><i class="ph-bold ph-x text-lg"></i></button>
+            </div>
+        </div>
+
+        <section id="tab-home" class="tab-content"></section>
+        <section id="tab-parts" class="tab-content hidden"></section>
+        <section id="tab-purchases" class="tab-content hidden"></section>
+        <section id="tab-sets" class="tab-content hidden"></section>
+        <section id="tab-builds" class="tab-content hidden"></section>
+        <section id="tab-history" class="tab-content hidden"></section>
+        <section id="tab-settings" class="tab-content hidden"></section>
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 pb-safe md:relative md:bg-transparent md:border-0 md:pb-0 z-40">
+        <div class="max-w-6xl mx-auto px-2 py-2 flex overflow-x-auto gap-1 hide-scrollbars md:justify-center" id="main-nav">
+            <!-- Кнопки навигации генерируются в JS -->
+        </div>
+    </nav>
+
+    <!-- Уведомления (Toast) -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-slate-800 text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-2 font-medium whitespace-nowrap">
+            <i class="ph-bold ph-check text-emerald-400 text-lg"></i>
+            <span id="toast-message">Успешно!</span>
+        </div>
+    </div>
+
+    <!-- Модальное окно (Универсальное) -->
+    <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto flex flex-col">
+            <div class="sticky top-0 bg-white/90 backdrop-blur pb-2 pt-5 px-6 border-b border-slate-100 flex justify-between items-center z-10">
+                <h3 id="modal-title" class="text-xl font-bold text-slate-800">Заголовок</h3>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6">
+                <!-- Контент модального окна -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно (Подтверждение) -->
+    <div id="confirm-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-[60] hidden animate-fade-in">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm overflow-hidden">
+            <div class="p-6 text-center">
+                <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="ph-bold ph-warning text-2xl"></i>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-bold text-slate-800 mb-2">Подтвердите действие</h3>
+                <p id="confirm-message" class="text-sm text-slate-500 mb-6 whitespace-pre-line">Вы уверены?</p>
+                <div class="flex gap-3">
+                    <button onclick="closeConfirm(false)" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-semibold transition-colors">Отмена</button>
+                    <button id="confirm-btn-yes" class="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-semibold transition-colors">Подтвердить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'pinata_stock_app_v2';
+        
+        let data = { parts: [], sets: [], history: [] };
+        let activeTab = 'home';
+        let searchQuery = '';
+        let historyFilter = 'all';
+        let needsBackup = localStorage.getItem(STORAGE_KEY + '_needs_backup') === 'true';
+
+        // Состояние чек-листа сборки
+        let selectedBuildSetId = '';
+        let packedItems = new Set();
+        let packSoundMode = localStorage.getItem(STORAGE_KEY + '_pack_sound') || 'voice'; // 'voice' | 'sound' | 'mute'
+        let audioCtx = null;
+        let wakeLock = null;
+        let deferredInstallPrompt = null;
+
+        const generateId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const getToday = () => new Date().toISOString().slice(0, 10);
+        const parseNum = (v) => Number(v) || 0;
+        const formatMoney = (v) => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB' }).format(parseNum(v));
+        const formatQty = (v) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 }).format(parseNum(v));
+        const escapeHTML = (str) => String(str ?? '').replace(/[&<>"']/g, match => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[match]));
+
+        const getPart = (id) => data.parts.find(p => p.id === id);
+        const getUnitCost = (p) => p && parseNum(p.stock) > 0 ? parseNum(p.value) / parseNum(p.stock) : parseNum(p?.cost);
+        const getRecipeCost = (setObj) => (setObj?.items || []).reduce((sum, item) => sum + parseNum(item.qty) * getUnitCost(getPart(item.partId)), 0);
+        
+        const checkAvailability = (setObj, buildQty = 1) => {
+            if (!setObj || !setObj.items) return [];
+            return setObj.items.map(it => {
+                const p = getPart(it.partId);
+                const needed = parseNum(it.qty) * buildQty;
+                const have = parseNum(p?.stock);
+                return { partId: it.partId, part: p, needed, have, isOk: !!p && (have + 1e-9 >= needed) };
+            });
+        };
+
+        // ==========================================
+        // ЯРЛЫК ДЛЯ МОБИЛЬНОГО БРАУЗЕРА И PWA
+        // ==========================================
+        function renderIconToPng(img, size, rounded) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            if (!rounded) {
+                // Сплошной зелёный фон для iOS (Apple сама скругляет углы)
+                ctx.fillStyle = '#059669';
+                ctx.fillRect(0, 0, size, size);
+            }
+            ctx.drawImage(img, 0, 0, size, size);
+            return canvas.toDataURL('image/png');
+        }
+
+        function initPWA() {
+            // Скрываем кнопку «Ярлык», если приложение уже открыто с ярлыка на экране телефона
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                document.getElementById('install-pwa-btn')?.classList.add('hidden');
+            }
+
+            const svgString = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#059669"/><path fill="#ffffff" d="M371.1 200.7l-96-64c-5.6-3.7-12.6-3.7-18.2 0l-96 64c-6.1 4.1-9.9 10.9-9.9 18.3v116c0 7.4 3.8 14.2 9.9 18.3l96 64c2.8 1.9 6 2.8 9.1 2.8s6.3-0.9 9.1-2.8l96-64c6.1-4.1 9.9-10.9 9.9-18.3v-116c0-7.4-3.8-14.2-9.9-18.3zm-115.1-40l70.5 47-70.5 47-70.5-47 70.5-47zm-80 165.7v-79.4l70 46.7v79.4l-70-46.7zm160 0l-70 46.7v-79.4l70-46.7v79.4z"/></svg>`;
+            const img = new Image();
+            img.onload = () => {
+                try {
+                    const png180 = renderIconToPng(img, 180, false); // Для iOS без чёрных уголков
+                    const png192 = renderIconToPng(img, 192, true);  // Для Android / браузеров
+                    const png512 = renderIconToPng(img, 512, true);  // Для PWA splash и высокого DPI
+
+                    const appleIcon = document.getElementById('apple-touch-icon');
+                    const appleIconPre = document.getElementById('apple-touch-icon-pre');
+                    const icon192 = document.getElementById('icon-192');
+                    const shortcutIcon = document.getElementById('shortcut-icon');
+
+                    if (appleIcon) appleIcon.href = png180;
+                    if (appleIconPre) appleIconPre.href = png180;
+                    if (icon192) icon192.href = png192;
+                    if (shortcutIcon) shortcutIcon.href = png192;
+
+                    const startUrl = window.location.href.split('#')[0];
+                    const manifestObj = {
+                        name: 'Учёт комплектующих',
+                        short_name: 'Склад',
+                        description: 'Учёт комплектующих, закупок, рецептур и сборки наборов',
+                        start_url: startUrl,
+                        display: 'standalone',
+                        orientation: 'portrait-primary',
+                        background_color: '#f8fafc',
+                        theme_color: '#059669',
+                        icons: [
+                            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                        ]
+                    };
+                    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                    const manifestLink = document.getElementById('app-manifest');
+                    if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+                } catch (e) {
+                    console.warn('PWA icon upgrade skipped:', e);
+                }
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString);
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const btn = document.getElementById('install-pwa-btn');
+                if (btn && !isStandalone) {
+                    btn.innerHTML = '<i class="ph-bold ph-download-simple text-sm"></i> Установить';
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                document.getElementById('install-pwa-btn')?.classList.add('hidden');
+                showToast('Ярлык добавлен на экран!');
+            });
+        }
+
+        async function handleInstallClick() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                return;
+            }
+            showInstallGuide();
+        }
+
+        function showInstallGuide() {
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /Android/i.test(ua);
+
+            const iosBlock = `
+                <div class="p-4 rounded-2xl border ${isIOS ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <i class="ph-bold ph-apple-logo text-lg"></i> На iPhone / iPad (Safari)
+                    </div>
+                    <ol class="text-sm text-slate-600 space-y-2 list-decimal list-inside">
+                        <li>Нажмите кнопку <b>«Поделиться»</b> <i class="ph-bold ph-export text-blue-600 align-middle"></i> внизу экрана браузера.</li>
+                        <li>Пролистайте вниз и выберите <b>«На экран "Домой"»</b>.</li>
+                        <li>Нажмите <b>«Добавить»</b> в правом верхнем углу.</li>
+                    </ol>
+                </div>
+            `;
+
+            const androidBlock = `
+                <div class="p-4 rounded-2xl border ${isAndroid ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+                        <i class="ph-bold ph-android-logo text-lg text-emerald-600"></i> На Android (Chrome / Яндекс / Samsung)
+                    </div>
+                    <ol class="text-sm text-slate-600 space-y-2 list-decimal list-inside">
+                        <li>Нажмите на меню браузера <b>⋮</b> (три точки в углу экрана).</li>
+                        <li>Выберите <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.</li>
+                        <li>Подтвердите добавление ярлыка.</li>
+                    </ol>
+                </div>
+            `;
+
+            openModal('Ярлык на экран телефона', `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <div class="w-14 h-14 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0">
+                            <i class="ph-bold ph-package text-3xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 text-base">Склад</div>
+                            <div class="text-xs text-slate-500">Откроется на весь экран как обычное приложение без адресной строки</div>
+                        </div>
+                    </div>
+                    ${isIOS ? iosBlock + androidBlock : androidBlock + iosBlock}
+                    <button onclick="closeModal()" class="w-full py-3 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold transition-colors">Понятно</button>
+                </div>
+            `);
+        }
+
+        // ==========================================
+        // ЗВУК И ГОЛОС ДЛЯ ЧЕК-ЛИСТА СБОРКИ
+        // ==========================================
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.12, type = 'sine', volume = 0.18, delay = 0) {
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration + 0.02);
+            } catch (e) {}
+        }
+
+        function playCheckSound() {
+            playTone(660, 0.09, 'sine', 0.16, 0);
+            playTone(880, 0.13, 'sine', 0.16, 0.07);
+        }
+
+        function playUncheckSound() {
+            playTone(420, 0.09, 'sine', 0.12, 0);
+        }
+
+        function playCompleteSound() {
+            playTone(523.25, 0.14, 'triangle', 0.2, 0);
+            playTone(659.25, 0.14, 'triangle', 0.2, 0.11);
+            playTone(783.99, 0.16, 'triangle', 0.2, 0.22);
+            playTone(1046.5, 0.35, 'triangle', 0.22, 0.33);
+        }
+
+        function speakText(text) {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'ru-RU';
+                utter.rate = 1.08;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        async function keepScreenAwake() {
+            try {
+                if ('wakeLock' in navigator && !wakeLock) {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    wakeLock.addEventListener('release', () => { wakeLock = null; });
+                }
+            } catch (e) {}
+        }
+
+        function releaseWakeLock() {
+            try {
+                if (wakeLock) { wakeLock.release(); wakeLock = null; }
+            } catch (e) {}
+        }
+
+        function setPackSoundMode(mode) {
+            packSoundMode = mode;
+            localStorage.setItem(STORAGE_KEY + '_pack_sound', mode);
+            if (mode === 'sound') playCheckSound();
+            if (mode === 'voice') { playCheckSound(); speakText('Голос включён'); }
+            updateBuildPreview();
+        }
+
+        function togglePackItem(partId, partName) {
+            keepScreenAwake();
+            const isNowPacked = !packedItems.has(partId);
+            if (isNowPacked) {
+                packedItems.add(partId);
+            } else {
+                packedItems.delete(partId);
+            }
+
+            const setObj = data.sets.find(s => s.id === selectedBuildSetId);
+            const totalItems = setObj?.items?.length || 0;
+            const allPacked = totalItems > 0 && setObj.items.every(it => packedItems.has(it.partId));
+
+            if (isNowPacked) {
+                if (allPacked) {
+                    if (packSoundMode !== 'mute') playCompleteSound();
+                    if (packSoundMode === 'voice') speakText(`${partName} собрано. Комплект полностью собран!`);
+                    showToast('Комплект полностью собран!');
+                } else {
+                    if (packSoundMode !== 'mute') playCheckSound();
+                    if (packSoundMode === 'voice') speakText(`${partName} — собрано`);
+                }
+            } else {
+                if (packSoundMode !== 'mute') playUncheckSound();
+            }
+
+            updateBuildPreview();
+        }
+
+        function resetPackChecklist() {
+            packedItems.clear();
+            if (packSoundMode !== 'mute') playUncheckSound();
+            updateBuildPreview();
+            showToast('Отметки сброшены');
+        }
+
+        // ==========================================
+        // ДАННЫЕ И ХРАНИЛИЩЕ
+        // ==========================================
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    data = {
+                        parts: Array.isArray(parsed.parts) ? parsed.parts : [],
+                        sets: Array.isArray(parsed.sets) ? parsed.sets : [],
+                        history: Array.isArray(parsed.history) ? parsed.history : []
+                    };
+                }
+            } catch (e) {
+                console.error('Ошибка загрузки', e);
+            }
+        }
+
+        function saveData() { 
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); 
+            setNeedsBackup(true);
+        }
+
+        function setNeedsBackup(status) {
+            needsBackup = status;
+            localStorage.setItem(STORAGE_KEY + '_needs_backup', status);
+            const reminder = document.getElementById('backup-reminder');
+            if (status) {
+                reminder.classList.remove('hidden');
+            } else {
+                reminder.classList.add('hidden');
+            }
+        }
+
+        function dismissBackupReminder() {
+            document.getElementById('backup-reminder').classList.add('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            document.getElementById('toast-message').textContent = message;
+            container.classList.remove('hidden');
+            container.classList.add('animate-fade-in-up');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => container.classList.add('hidden'), 3000);
+        }
+
+        function openModal(title, htmlContent) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = htmlContent;
+            document.getElementById('modal-overlay').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.getElementById('modal-body').innerHTML = '';
+        }
+
+        let confirmCallback = null;
+        function showConfirm(title, message, callback) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = callback;
+            document.getElementById('confirm-overlay').classList.remove('hidden');
+            document.getElementById('confirm-btn-yes').onclick = () => closeConfirm(true);
+        }
+
+        function closeConfirm(result) {
+            document.getElementById('confirm-overlay').classList.add('hidden');
+            if (result && confirmCallback) confirmCallback();
+            confirmCallback = null;
+        }
+
+        const TABS = [
+            { id: 'home', icon: 'ph-trend-up', label: 'Обзор' },
+            { id: 'parts', icon: 'ph-box-cube', label: 'Склад' },
+            { id: 'purchases', icon: 'ph-shopping-cart', label: 'Поступления' },
+            { id: 'sets', icon: 'ph-package', label: 'Рецептуры' },
+            { id: 'builds', icon: 'ph-wrench', label: 'Сборка' },
+            { id: 'history', icon: 'ph-clock-counter-clockwise', label: 'История' },
+            { id: 'settings', icon: 'ph-gear', label: 'Данные' }
+        ];
+
+        function switchTab(tabId) {
+            if (activeTab === 'builds' && tabId !== 'builds') releaseWakeLock();
+            activeTab = tabId;
+            const nav = document.getElementById('main-nav');
+            nav.innerHTML = TABS.map(tab => {
+                const isActive = activeTab === tab.id;
+                return `
+                    <button onclick="switchTab('${tab.id}')" class="flex flex-col md:flex-row items-center gap-1 md:gap-2 px-3 py-2 md:px-5 md:py-3 rounded-xl min-w-[72px] md:min-w-0 transition-all ${isActive ? 'text-emerald-700 bg-emerald-50 font-bold' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800 font-medium'}">
+                        <i class="ph-bold ${tab.icon} ${isActive ? 'text-[22px]' : 'text-[20px]'}"></i>
+                        <span class="text-[10px] md:text-sm">${tab.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+            renderApp();
+        }
+
+        function renderApp() {
+            if (activeTab === 'home') renderDashboard();
+            if (activeTab === 'parts') renderParts();
+            if (activeTab === 'purchases') renderPurchases();
+            if (activeTab === 'sets') renderSets();
+            if (activeTab === 'builds') renderBuilds();
+            if (activeTab === 'history') renderHistory();
+            if (activeTab === 'settings') renderSettings();
+        }
+
+        function renderDashboard() {
+            const totalValue = data.parts.reduce((sum, p) => sum + parseNum(p.value), 0);
+            const lowStockParts = data.parts.filter(p => parseNum(p.stock) <= parseNum(p.minStock));
+            const buildsCount = data.history.filter(h => h.type === 'build').length;
+
+            let html = `
+                <div class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                            <div class="flex items-center gap-3 text-emerald-600 mb-2">
+                                <div class="p-2 bg-emerald-50 rounded-lg"><i class="ph-bold ph-box-cube text-xl"></i></div>
+                                <span class="font-semibold">Комплектующих</span>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${data.parts.length}</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                            <div class="flex items-center gap-3 text-blue-600 mb-2">
+                                <div class="p-2 bg-blue-50 rounded-lg"><i class="ph-bold ph-currency-ruble text-xl"></i></div>
+                                <span class="font-semibold">Сумма на складе</span>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${formatMoney(totalValue)}</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                            <div class="flex items-center gap-3 text-purple-600 mb-2">
+                                <div class="p-2 bg-purple-50 rounded-lg"><i class="ph-bold ph-package text-xl"></i></div>
+                                <span class="font-semibold">Рецептур</span>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${data.sets.length}</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col">
+                            <div class="flex items-center gap-3 text-orange-600 mb-2">
+                                <div class="p-2 bg-orange-50 rounded-lg"><i class="ph-bold ph-wrench text-xl"></i></div>
+                                <span class="font-semibold">Сборок</span>
+                            </div>
+                            <div class="text-3xl font-bold text-slate-800">${buildsCount}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="ph-fill ph-warning-circle text-amber-500 text-xl"></i>
+                                Требуют внимания (мало на складе)
+                            </h2>
+                            <button onclick="switchTab('parts')" class="text-sm text-emerald-600 font-semibold hover:underline">Все комплектующие →</button>
+                        </div>
+            `;
+
+            if (lowStockParts.length === 0) {
+                html += `<div class="text-center py-8 text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">Всё в порядке! Нет комплектующих с критическим остатком.</div>`;
+            } else {
+                html += `<div class="grid gap-3">`;
+                lowStockParts.forEach(p => {
+                    const percent = p.minStock > 0 ? Math.min(100, (p.stock / p.minStock) * 100) : 0;
+                    const isZero = p.stock <= 0;
+                    html += `
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <div class="flex-1 mr-4">
+                                <div class="font-semibold text-slate-800">${escapeHTML(p.name)}</div>
+                                <div class="text-sm text-slate-500 mb-2">Остаток: ${formatQty(p.stock)} ${escapeHTML(p.unit)} (Мин: ${formatQty(p.minStock)})</div>
+                                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full ${isZero ? 'bg-red-500' : 'bg-amber-500'}" style="width: ${percent}%"></div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${isZero ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${isZero ? 'Нет в наличии' : 'Заканчивается'}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            html += `</div></div>`;
+            document.getElementById('tab-home').innerHTML = html;
+        }
+
+        let currentEditingPart = null;
+
+        function renderParts() {
+            const filtered = data.parts.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()));
+            
+            let html = `
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="relative flex-1 w-full max-w-md">
+                            <input type="text" id="parts-search" placeholder="Поиск комплектующих..." class="w-full pl-4 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all" value="${escapeHTML(searchQuery)}">
+                        </div>
+                        <button onclick="openPartForm()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl font-semibold flex items-center justify-center gap-2 shadow-sm shadow-emerald-600/20 transition-all">
+                            <i class="ph-bold ph-plus text-lg"></i> Добавить деталь
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            `;
+
+            if (filtered.length === 0) {
+                html += `<div class="col-span-full py-12 text-center text-slate-500 bg-white rounded-2xl border border-dashed border-slate-200">${searchQuery ? 'Ничего не найдено по запросу.' : 'Список комплектующих пуст. Добавьте первую деталь.'}</div>`;
+            } else {
+                filtered.forEach(p => {
+                    const isZero = p.stock === 0;
+                    const badgeClass = isZero ? 'bg-red-100 text-red-700' : (p.stock <= p.minStock ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700');
+                    html += `
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:border-emerald-200 transition-colors flex flex-col">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="font-bold text-slate-800 text-lg leading-tight pr-4">${escapeHTML(p.name)}</h3>
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-lg whitespace-nowrap ${badgeClass}">${formatQty(p.stock)} ${escapeHTML(p.unit)}</span>
+                            </div>
+                            <div class="text-sm text-slate-500 space-y-1 mb-4 flex-1">
+                                <div class="flex justify-between"><span>Средняя цена:</span> <span class="font-medium text-slate-700">${formatMoney(getUnitCost(p))}</span></div>
+                                <div class="flex justify-between"><span>Стоимость остатка:</span> <span class="font-medium text-slate-700">${formatMoney(p.value)}</span></div>
+                                ${p.note ? `<div class="mt-2 text-xs italic bg-slate-50 p-2 rounded-lg">${escapeHTML(p.note)}</div>` : ''}
+                            </div>
+                            <div class="flex gap-2 mt-auto pt-4 border-t border-slate-100">
+                                <button onclick="openPartForm('${p.id}')" class="flex-1 py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium rounded-xl text-sm transition-colors flex justify-center items-center gap-1"><i class="ph-bold ph-pencil-simple text-sm"></i> Изменить</button>
+                                <button onclick="deletePart('${p.id}')" class="p-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors"><i class="ph-bold ph-trash text-base"></i></button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            html += `</div></div>`;
+            document.getElementById('tab-parts').innerHTML = html;
+            document.getElementById('parts-search')?.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderParts();
+                const input = document.getElementById('parts-search');
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
+            });
+        }
+
+        function openPartForm(id = null) {
+            currentEditingPart = id ? getPart(id) : null;
+            const p = currentEditingPart;
+            const unitOptions = ['шт.', 'упак.', 'г', 'кг', 'м', 'см', 'пара', 'набор'].map(u => `<option value="${u}" ${p && p.unit === u ? 'selected' : ''}>${u}</option>`).join('');
+
+            let html = `
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Название *</label>
+                        <input type="text" id="frm-p-name" value="${escapeHTML(p?.name || '')}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Ед. измерения</label>
+                            <select id="frm-p-unit" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 outline-none">${unitOptions}</select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Мин. остаток</label>
+                            <input type="number" id="frm-p-min" min="0" value="${p?.minStock || 0}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 outline-none">
+                        </div>
+                    </div>
+            `;
+
+            if (!p) {
+                html += `
+                    <div class="grid grid-cols-2 gap-4 bg-emerald-50/50 p-4 rounded-xl border border-emerald-100">
+                        <div><label class="block text-sm font-semibold text-emerald-800 mb-1">Нач. остаток</label><input type="number" id="frm-p-stock" min="0" value="0" class="w-full p-3 bg-white border border-emerald-200 rounded-xl outline-none focus:border-emerald-500"></div>
+                        <div><label class="block text-sm font-semibold text-emerald-800 mb-1">Цена за ед., ₽</label><input type="number" id="frm-p-cost" min="0" value="0" class="w-full p-3 bg-white border border-emerald-200 rounded-xl outline-none focus:border-emerald-500"></div>
+                    </div>
+                `;
+            } else {
+                html += `<div class="bg-blue-50 p-3 rounded-xl border border-blue-100 text-sm text-blue-800 flex items-start gap-2"><i class="ph-bold ph-info text-base mt-0.5 shrink-0"></i><span>Чтобы изменить остаток, проведите Закупку или Сборку. Это сохранит правильную историю себестоимости.</span></div>`;
+            }
+
+            html += `
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Комментарий</label><input type="text" id="frm-p-note" value="${escapeHTML(p?.note || '')}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 outline-none"></div>
+                    <button onclick="savePart()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg shadow-sm transition-colors mt-2">Сохранить</button>
+                </div>
+            `;
+            openModal(p ? 'Редактировать деталь' : 'Новая деталь', html);
+        }
+
+        function savePart() {
+            const name = document.getElementById('frm-p-name').value.trim();
+            if (!name) return showToast('Введите название');
+            if (data.parts.some(p => p.name.toLowerCase() === name.toLowerCase() && p.id !== currentEditingPart?.id)) return showToast('Деталь с таким названием уже есть');
+
+            if (currentEditingPart) {
+                const index = data.parts.findIndex(p => p.id === currentEditingPart.id);
+                data.parts[index] = { ...data.parts[index], name, unit: document.getElementById('frm-p-unit').value, minStock: parseNum(document.getElementById('frm-p-min').value), note: document.getElementById('frm-p-note').value.trim() };
+                showToast('Сохранено');
+            } else {
+                const stock = parseNum(document.getElementById('frm-p-stock').value), cost = parseNum(document.getElementById('frm-p-cost').value);
+                data.parts.push({ id: generateId(), name, unit: document.getElementById('frm-p-unit').value, stock: Math.max(0, stock), value: Math.max(0, stock) * Math.max(0, cost), cost: Math.max(0, cost), minStock: Math.max(0, parseNum(document.getElementById('frm-p-min').value)), note: document.getElementById('frm-p-note').value.trim(), createdAt: new Date().toISOString() });
+                showToast('Добавлено');
+            }
+            saveData(); renderParts(); closeModal();
+        }
+
+        function deletePart(id) {
+            if (data.sets.some(s => s.items.some(i => i.partId === id))) return showToast('Нельзя удалить: используется в рецептуре набора!');
+            showConfirm('Удаление детали', 'Удалить эту деталь?', () => { data.parts = data.parts.filter(p => p.id !== id); saveData(); renderParts(); showToast('Удалено'); });
+        }
+
+        function renderPurchases() {
+            const options = data.parts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p => `<option value="${p.id}">${escapeHTML(p.name)} (Остаток: ${formatQty(p.stock)} ${escapeHTML(p.unit)})</option>`).join('');
+            document.getElementById('tab-purchases').innerHTML = `
+                <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="bg-emerald-600 p-6 text-white"><h2 class="text-2xl font-bold flex items-center gap-2"><i class="ph-bold ph-shopping-cart"></i> Оформить закупку</h2></div>
+                    <div class="p-6 space-y-5">
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Комплектующее *</label><select id="pur-part" onchange="updatePurchasePreview()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-medium text-slate-800"><option value="">-- Выберите --</option>${options}</select></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-1">Количество</label><input type="number" id="pur-qty" min="0.001" step="any" oninput="updatePurchasePreview()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="0"></div>
+                            <div><label class="block text-sm font-semibold text-slate-700 mb-1">Цена за ед., ₽</label><input type="number" id="pur-price" min="0" step="any" oninput="updatePurchasePreview()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20" placeholder="0.00"></div>
+                        </div>
+                        <div><label class="block text-sm font-semibold text-slate-700 mb-1">Дата закупки</label><input type="date" id="pur-date" value="${getToday()}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20 text-slate-700"></div>
+                        <div id="pur-preview-container" class="hidden bg-blue-50/50 p-5 rounded-2xl border border-blue-100 flex flex-col gap-2">
+                            <div class="flex justify-between items-center text-slate-600">Сумма закупки: <span id="pur-prev-total" class="font-bold text-lg text-slate-900"></span></div>
+                            <div class="flex justify-between items-center text-slate-600">Будет на складе: <span id="pur-prev-stock" class="font-bold text-slate-900"></span></div>
+                            <div class="flex justify-between items-center text-slate-600 pt-2 border-t border-blue-100/50">Новая средняя цена: <span id="pur-prev-avg" class="font-bold text-blue-700"></span></div>
+                        </div>
+                        <button onclick="doPurchase()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg shadow-sm transition-colors mt-4">Провести поступление</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updatePurchasePreview() {
+            const p = getPart(document.getElementById('pur-part').value), qty = parseNum(document.getElementById('pur-qty').value), price = parseNum(document.getElementById('pur-price').value), container = document.getElementById('pur-preview-container');
+            if (p && qty > 0 && price > 0) {
+                const total = qty * price, newStock = parseNum(p.stock) + qty;
+                document.getElementById('pur-prev-total').textContent = formatMoney(total);
+                document.getElementById('pur-prev-stock').textContent = `${formatQty(newStock)} ${p.unit}`;
+                document.getElementById('pur-prev-avg').textContent = formatMoney(newStock > 0 ? (parseNum(p.value) + total) / newStock : 0);
+                container.classList.remove('hidden');
+            } else { container.classList.add('hidden'); }
+        }
+
+        function doPurchase() {
+            const p = getPart(document.getElementById('pur-part').value);
+            if (!p) return showToast('Выберите деталь');
+            const qty = parseNum(document.getElementById('pur-qty').value), price = parseNum(document.getElementById('pur-price').value);
+            if (qty <= 0 || price <= 0) return showToast('Укажите корректное количество и цену');
+            const total = qty * price, oldStock = parseNum(p.stock), oldValue = parseNum(p.value), newStock = oldStock + qty, avgCostAfter = newStock > 0 ? (oldValue + total) / newStock : price;
+            data.history.unshift({ id: generateId(), type: 'purchase', date: document.getElementById('pur-date').value || getToday(), partId: p.id, partName: p.name, qty, price, total, oldStock, newStock, avgCostAfter, createdAt: new Date().toISOString() });
+            const pIndex = data.parts.findIndex(x => x.id === p.id);
+            data.parts[pIndex] = { ...p, stock: newStock, value: oldValue + total, cost: avgCostAfter };
+            saveData(); renderPurchases(); showToast('Закупка проведена успешно');
+        }
+
+        let currentSetItems = [], currentEditingSetId = null;
+
+        function renderSets() {
+            let html = `
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                        <h2 class="text-xl font-bold text-slate-800">Рецептуры наборов</h2>
+                        <button onclick="openSetForm()" class="bg-purple-600 hover:bg-purple-700 text-white px-5 py-2.5 rounded-xl font-semibold flex items-center gap-2 shadow-sm transition-all"><i class="ph-bold ph-plus text-lg"></i> Создать набор</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            `;
+            if (data.sets.length === 0) {
+                html += `<div class="col-span-full py-12 text-center text-slate-500 bg-white rounded-2xl border border-dashed border-slate-200">Рецептур пока нет.</div>`;
+            } else {
+                data.sets.forEach(s => {
+                    const avail = checkAvailability(s, 1), maxBuilds = avail.length > 0 ? Math.min(...avail.map(x => x.part ? Math.floor((x.have + 1e-9) / (parseNum(s.items.find(i=>i.partId===x.part.id)?.qty) || 1)) : 0)) : 0;
+                    html += `
+                        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-2 h-full ${maxBuilds > 0 ? 'bg-purple-500' : 'bg-slate-300'}"></div>
+                            <div class="pl-4">
+                                <div class="flex justify-between items-start mb-4"><h3 class="font-bold text-slate-800 text-xl">${escapeHTML(s.name)}</h3><div class="text-right"><div class="font-bold text-purple-700 text-lg">${formatMoney(getRecipeCost(s))}</div><div class="text-xs text-slate-400">себестоимость</div></div></div>
+                                <div class="bg-slate-50 p-3 rounded-xl mb-4 border border-slate-100 space-y-1">${s.items.map(it => { const p = getPart(it.partId); return `<div class="flex justify-between text-sm"><span class="text-slate-600">${escapeHTML(p?.name || 'Удаленный')}</span><span class="font-medium text-slate-800">${formatQty(it.qty)} ${escapeHTML(p?.unit || '')}</span></div>`; }).join('')}</div>
+                                <div class="flex items-center justify-between mt-auto">
+                                    <span class="px-3 py-1 text-xs font-bold rounded-full ${maxBuilds > 0 ? 'bg-purple-100 text-purple-700' : 'bg-slate-100 text-slate-600'}">Можно собрать: ${Math.max(0, maxBuilds)} шт.</span>
+                                    <div class="flex gap-2"><button onclick="openSetForm('${s.id}')" class="p-2 text-slate-400 hover:text-purple-600 hover:bg-purple-50 rounded-lg"><i class="ph-bold ph-pencil-simple text-lg"></i></button><button onclick="deleteSet('${s.id}')" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg"><i class="ph-bold ph-trash text-lg"></i></button></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            html += `</div></div>`; document.getElementById('tab-sets').innerHTML = html;
+        }
+
+        function openSetForm(id = null) {
+            currentEditingSetId = id; const setObj = id ? data.sets.find(s => s.id === id) : null;
+            currentSetItems = setObj && setObj.items.length > 0 ? JSON.parse(JSON.stringify(setObj.items)) : [{ partId: '', qty: 1 }];
+            openModal(id ? 'Редактировать набор' : 'Новый набор', `
+                <div class="space-y-5">
+                    <div><label class="block text-sm font-semibold text-slate-700 mb-1">Название *</label><input type="text" id="frm-s-name" value="${escapeHTML(setObj?.name || '')}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none" placeholder="Название набора"></div>
+                    <div>
+                        <div class="flex justify-between items-end mb-2"><label class="block text-sm font-semibold text-slate-700">Состав на 1 набор</label><button onclick="addSetItem()" class="text-sm text-purple-600 font-bold hover:underline flex items-center gap-1"><i class="ph-bold ph-plus"></i> Добавить строку</button></div>
+                        <div id="set-items-container" class="space-y-2"></div>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-100 flex justify-between items-center"><span class="text-purple-800 font-medium text-sm">Оценочная себестоимость:</span><span id="set-preview-cost" class="text-lg font-bold text-purple-900">0.00 ₽</span></div>
+                    <button onclick="saveSet()" class="w-full py-3.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-lg shadow-sm">Сохранить рецептуру</button>
+                </div>
+            `);
+            renderSetItems();
+        }
+
+        function renderSetItems() {
+            document.getElementById('set-items-container').innerHTML = currentSetItems.map((it, idx) => `
+                <div class="flex gap-2 items-center">
+                    <select onchange="updateSetItem(${idx}, 'partId', this.value)" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none text-sm"><option value="">Выберите деталь...</option>${data.parts.map(p => `<option value="${p.id}" ${p.id === it.partId ? 'selected' : ''}>${escapeHTML(p.name)}</option>`).join('')}</select>
+                    <input type="number" min="0.001" step="any" value="${it.qty}" oninput="updateSetItem(${idx}, 'qty', this.value)" class="w-24 p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none text-sm" placeholder="Кол-во">
+                    <button onclick="removeSetItem(${idx})" class="p-2 text-slate-400 hover:text-red-500"><i class="ph-bold ph-x text-lg"></i></button>
+                </div>
+            `).join('');
+            document.getElementById('set-preview-cost').textContent = formatMoney(currentSetItems.reduce((sum, it) => sum + parseNum(it.qty) * getUnitCost(getPart(it.partId)), 0));
+        }
+
+        function addSetItem() { currentSetItems.push({ partId: '', qty: 1 }); renderSetItems(); }
+        function updateSetItem(index, field, val) { currentSetItems[index][field] = val; renderSetItems(); }
+        function removeSetItem(index) { currentSetItems.splice(index, 1); renderSetItems(); }
+
+        function saveSet() {
+            const name = document.getElementById('frm-s-name').value.trim(); if (!name) return showToast('Введите название');
+            const validItems = currentSetItems.filter(i => i.partId && parseNum(i.qty) > 0); if (validItems.length === 0) return showToast('Добавьте компоненты');
+            const seen = new Set(); for (const it of validItems) { if (seen.has(it.partId)) return showToast('Компонент добавлен дважды'); seen.add(it.partId); }
+            const newSet = { id: currentEditingSetId || generateId(), name, items: validItems, createdAt: currentEditingSetId ? data.sets.find(s => s.id === currentEditingSetId).createdAt : new Date().toISOString() };
+            if (currentEditingSetId) data.sets[data.sets.findIndex(s => s.id === currentEditingSetId)] = newSet; else data.sets.push(newSet);
+            saveData(); renderSets(); closeModal(); showToast('Рецептура сохранена');
+        }
+
+        function deleteSet(id) { showConfirm('Удаление набора', 'Удалить рецептуру?', () => { data.sets = data.sets.filter(s => s.id !== id); saveData(); renderSets(); showToast('Удален'); }); }
+
+        // ==========================================
+        // СБОРКА + ИНТЕРАКТИВНЫЙ ЧЕК-ЛИСТ ФАСОВКИ
+        // ==========================================
+        function onBuildSetChange() {
+            const newId = document.getElementById('build-set').value;
+            if (newId !== selectedBuildSetId) {
+                selectedBuildSetId = newId;
+                packedItems.clear();
+            }
+            updateBuildPreview();
+        }
+
+        function renderBuilds() {
+            document.getElementById('tab-builds').innerHTML = `
+                <div class="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="bg-orange-500 p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl font-bold flex items-center gap-2"><i class="ph-bold ph-wrench"></i> Собрать наборы</h2>
+                            <p class="text-orange-100 text-sm mt-0.5">Отмечайте уложенные детали в чек-листе справа</p>
+                        </div>
+                    </div>
+                    <div class="p-5 md:p-8 flex flex-col lg:flex-row gap-8">
+                        <div class="lg:w-80 shrink-0 space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">Какой набор собираем?</label>
+                                <select id="build-set" onchange="onBuildSetChange()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-orange-500/20 font-medium text-slate-800">
+                                    <option value="">-- Выберите --</option>
+                                    ${data.sets.map(s => `<option value="${s.id}" ${s.id === selectedBuildSetId ? 'selected' : ''}>${escapeHTML(s.name)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Количество</label>
+                                    <input type="number" id="build-qty" min="1" step="1" value="1" oninput="updateBuildPreview()" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none text-center font-bold text-lg">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1">Дата сборки</label>
+                                    <input type="date" id="build-date" value="${getToday()}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                                </div>
+                            </div>
+                            <button id="build-btn" onclick="doBuild()" disabled class="w-full py-4 rounded-xl font-bold text-lg shadow-sm transition-all mt-2 flex justify-center items-center gap-2 bg-slate-200 text-slate-400 cursor-not-allowed">
+                                <i class="ph-bold ph-check text-2xl"></i> Списать со склада
+                            </button>
+                            <p class="text-xs text-slate-400 text-center">Галочки в чек-листе не списывают остатки — списание происходит только по этой кнопке.</p>
+                        </div>
+
+                        <div class="flex-1 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-100 flex flex-col" id="build-preview-container">
+                            <!-- Контент чек-листа и остатков -->
+                        </div>
+                    </div>
+                </div>
+            `;
+            updateBuildPreview();
+        }
+
+        function updateBuildPreview() {
+            const setEl = document.getElementById('build-set');
+            const qtyEl = document.getElementById('build-qty');
+            const container = document.getElementById('build-preview-container');
+            const btn = document.getElementById('build-btn');
+            if (!setEl || !container || !btn) return;
+
+            selectedBuildSetId = setEl.value;
+            const setObj = data.sets.find(s => s.id === selectedBuildSetId);
+            const qty = Math.max(1, Math.floor(parseNum(qtyEl?.value)));
+
+            if (!setObj) {
+                container.innerHTML = `
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2"><i class="ph-bold ph-list-checks text-orange-500 text-xl"></i> Чек-лист сборки</h3>
+                    <div class="text-slate-400 text-sm text-center my-auto py-10">Выберите набор слева, чтобы открыть чек-лист фасовки и проверить остатки.</div>
+                `;
+                btn.disabled = true;
+                btn.className = "w-full py-4 rounded-xl font-bold text-lg shadow-sm bg-slate-200 text-slate-400 cursor-not-allowed flex justify-center items-center gap-2";
+                return;
+            }
+
+            const availability = checkAvailability(setObj, qty);
+            const canBuild = availability.length > 0 && availability.every(i => i.isOk);
+            const costPerSet = getRecipeCost(setObj);
+            const totalItems = availability.length;
+            const packedCount = availability.filter(req => packedItems.has(req.partId)).length;
+            const progressPercent = totalItems > 0 ? Math.round((packedCount / totalItems) * 100) : 0;
+            const isAllPacked = totalItems > 0 && packedCount === totalItems;
+
+            const soundBtnClass = (mode) => packSoundMode === mode
+                ? 'bg-slate-800 text-white shadow-sm'
+                : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <i class="ph-bold ph-list-checks text-orange-500 text-xl"></i>
+                        Чек-лист <span class="text-sm font-semibold px-2 py-0.5 rounded-full ${isAllPacked ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}">${packedCount} / ${totalItems}</span>
+                    </h3>
+                    <div class="flex items-center gap-1">
+                        <button onclick="setPackSoundMode('voice')" title="Голос и звук" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${soundBtnClass('voice')}">
+                            <i class="ph-bold ph-speaker-high text-sm"></i> Голос
+                        </button>
+                        <button onclick="setPackSoundMode('sound')" title="Только звук" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${soundBtnClass('sound')}">
+                            <i class="ph-bold ph-bell-ringing text-sm"></i> Звук
+                        </button>
+                        <button onclick="setPackSoundMode('mute')" title="Без звука" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center ${soundBtnClass('mute')}">
+                            <i class="ph-bold ph-speaker-slash text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Прогресс-бар фасовки -->
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-4">
+                    <div class="h-full rounded-full transition-all duration-300 ${isAllPacked ? 'bg-emerald-500' : 'bg-orange-500'}" style="width: ${progressPercent}%"></div>
+                </div>
+
+                <!-- Уведомление о полной сборке комплекта -->
+                ${isAllPacked ? `
+                <div class="mb-4 p-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 animate-pop-in">
+                    <div class="flex items-center gap-3 text-emerald-900">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i class="ph-bold ph-check-fat text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-base">Комплект полностью собран!</div>
+                            <div class="text-xs text-emerald-700">Все позиции уложены в пакет</div>
+                        </div>
+                    </div>
+                    <button onclick="resetPackChecklist()" class="w-full sm:w-auto px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm shrink-0">
+                        <i class="ph-bold ph-arrow-counter-clockwise text-base"></i> Сбросить
+                    </button>
+                </div>
+                ` : ''}
+
+                <!-- Список карточек для нажатия пальцем -->
+                <div class="space-y-2.5 flex-1">
+                    ${availability.map(req => {
+                        const isPacked = packedItems.has(req.partId);
+                        const safeName = escapeHTML(req.part?.name || 'Неизвестно');
+                        const jsName = String(req.part?.name || 'Позиция').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                        const unit = escapeHTML(req.part?.unit || 'шт.');
+                        return `
+                        <button type="button" onclick="togglePackItem('${req.partId}', '${jsName}')" class="w-full text-left flex items-center gap-3.5 p-3.5 rounded-xl border-2 transition-all select-none active:scale-[0.99] ${isPacked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-white border-slate-200 hover:border-orange-300 shadow-sm'}">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${isPacked ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-300 border-2 border-slate-300'}">
+                                <i class="ph-bold ph-check text-lg ${isPacked ? 'opacity-100' : 'opacity-0'}"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-base leading-snug ${isPacked ? 'line-through text-slate-400' : 'text-slate-800'}">${safeName}</div>
+                                <div class="text-xs mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 ${isPacked ? 'text-slate-400' : 'text-slate-500'}">
+                                    <span>Положить: <b class="${isPacked ? 'text-emerald-700' : 'text-slate-800'} text-sm">${formatQty(req.needed)} ${unit}</b></span>
+                                    <span>На складе: ${formatQty(req.have)} ${unit}</span>
+                                </div>
+                            </div>
+                            ${!req.isOk ? `<span class="shrink-0 text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-lg border border-red-100">Мало</span>` : ''}
+                        </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                <!-- Нижняя панель итогов и кнопка сброса -->
+                <div class="mt-5 pt-4 border-t border-slate-200 space-y-2">
+                    ${packedCount > 0 && !isAllPacked ? `
+                    <button onclick="resetPackChecklist()" class="w-full mb-2 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i> Сбросить отметки (${packedCount})
+                    </button>
+                    ` : ''}
+                    <div class="flex justify-between text-sm text-slate-600"><span>Себестоимость 1 шт:</span> <span class="font-medium">${formatMoney(costPerSet)}</span></div>
+                    <div class="flex justify-between text-lg font-bold text-slate-800"><span>Итого к списанию:</span> <span>${formatMoney(costPerSet * qty)}</span></div>
+                </div>
+            `;
+
+            btn.disabled = !canBuild;
+            btn.className = `w-full py-4 rounded-xl font-bold text-lg shadow-sm transition-all mt-2 flex justify-center items-center gap-2 ${canBuild ? 'bg-orange-500 hover:bg-orange-600 text-white cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}`;
+        }
+
+        function doBuild() {
+            const setObj = data.sets.find(s => s.id === document.getElementById('build-set').value), qty = Math.max(1, Math.floor(parseNum(document.getElementById('build-qty').value)));
+            const availability = checkAvailability(setObj, qty); if (!setObj || !availability.every(i => i.isOk)) return showToast('Невозможно собрать: не хватает деталей!');
+            let snapshots = [];
+            for (const req of availability) {
+                const pIndex = data.parts.findIndex(p => p.id === req.part.id);
+                if (pIndex > -1) {
+                    const p = data.parts[pIndex], oldStock = parseNum(p.stock), oldValue = parseNum(p.value), newStock = Math.max(0, oldStock - req.needed), newValue = oldStock > 0 ? oldValue * (newStock / oldStock) : 0, unitCost = getUnitCost(p);
+                    snapshots.push({ partId: p.id, partName: p.name, unit: p.unit || 'шт.', qtyPerSet: req.needed / qty, qtyTotal: req.needed, unitCost: unitCost, lineCost: req.needed * unitCost });
+                    data.parts[pIndex] = { ...p, stock: newStock, value: newValue, cost: newStock > 0 ? newValue / newStock : unitCost };
+                }
+            }
+            const actualUnitCost = snapshots.reduce((sum, s) => sum + s.qtyPerSet * s.unitCost, 0);
+            data.history.unshift({ id: generateId(), type: 'build', date: document.getElementById('build-date').value || getToday(), setId: setObj.id, setName: setObj.name, qty: qty, unitCost: actualUnitCost, total: actualUnitCost * qty, snapshots, createdAt: new Date().toISOString() });
+            saveData();
+            updateBuildPreview();
+            showToast('Сборка записана, остатки списаны!');
+        }
+
+        // ==========================================
+        // РЕДАКТИРОВАНИЕ И ОТМЕНА В ИСТОРИИ
+        // ==========================================
+        function editPurchase(id) {
+            const item = data.history.find(h => h.id === id);
+            if (!item || item.type !== 'purchase') return;
+            
+            let html = `
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-3 rounded-xl mb-2 text-sm text-slate-600">
+                        Поступление детали: <span class="font-bold text-slate-800">${escapeHTML(item.partName)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Количество</label>
+                            <input type="number" id="ep-qty" min="0.001" step="any" value="${item.qty}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1">Цена за ед., ₽</label>
+                            <input type="number" id="ep-price" min="0" step="any" value="${item.price}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1">Дата</label>
+                        <input type="date" id="ep-date" value="${item.date}" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-emerald-500/20">
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded-xl border border-amber-100 text-sm text-amber-800 flex items-start gap-2 mt-4">
+                        <i class="ph-bold ph-warning text-base mt-0.5 shrink-0"></i>
+                        <span>При сохранении остатки на складе и средняя себестоимость будут автоматически пересчитаны.</span>
+                    </div>
+                    <button onclick="savePurchaseEdit('${id}')" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg shadow-sm transition-colors mt-2">Сохранить изменения</button>
+                </div>
+            `;
+            openModal('Изменить закупку', html);
+        }
+
+        function savePurchaseEdit(id) {
+            const item = data.history.find(h => h.id === id);
+            if (!item) return;
+            const p = getPart(item.partId);
+            
+            const newQty = parseNum(document.getElementById('ep-qty').value);
+            const newPrice = parseNum(document.getElementById('ep-price').value);
+            const newDate = document.getElementById('ep-date').value;
+
+            if (newQty <= 0 || newPrice < 0 || !newDate) return showToast('Заполните данные корректно');
+
+            if (p) {
+                let currentStock = parseNum(p.stock) - parseNum(item.qty);
+                let currentValue = parseNum(p.value) - parseNum(item.total);
+
+                const newTotal = newQty * newPrice;
+                p.stock = Math.max(0, currentStock + newQty);
+                p.value = Math.max(0, currentValue + newTotal);
+                p.cost = p.stock > 0 ? p.value / p.stock : newPrice;
+            }
+
+            item.qty = newQty;
+            item.price = newPrice;
+            item.total = newQty * newPrice;
+            item.date = newDate;
+
+            saveData();
+            renderHistory();
+            closeModal();
+            showToast('Закупка обновлена');
+        }
+
+        function deletePurchase(id) {
+            const index = data.history.findIndex(h => h.id === id);
+            if (index === -1) return;
+            const item = data.history[index];
+
+            showConfirm('Отмена закупки', `Удалить закупку детали "${item.partName}" от ${item.date}?\nОстатки на складе уменьшатся.`, () => {
+                const p = getPart(item.partId);
+                if (p) {
+                    p.stock = Math.max(0, parseNum(p.stock) - parseNum(item.qty));
+                    p.value = Math.max(0, parseNum(p.value) - parseNum(item.total));
+                    p.cost = p.stock > 0 ? p.value / p.stock : (p.cost || 0);
+                }
+                data.history.splice(index, 1);
+                saveData();
+                renderHistory();
+                showToast('Закупка отменена');
+            });
+        }
+
+        function deleteBuild(id) {
+            const index = data.history.findIndex(h => h.id === id);
+            if (index === -1) return;
+            const item = data.history[index];
+
+            showConfirm('Отмена сборки', `Отменить сборку "${item.setName}" (${item.qty} шт) от ${item.date}?\nСписанные комплектующие вернутся на склад.`, () => {
+                if (item.snapshots) {
+                    item.snapshots.forEach(snap => {
+                        const p = getPart(snap.partId);
+                        if (p) {
+                            p.stock = parseNum(p.stock) + snap.qtyTotal;
+                            p.value = parseNum(p.value) + snap.lineCost;
+                            p.cost = p.stock > 0 ? p.value / p.stock : p.cost;
+                        }
+                    });
+                }
+                data.history.splice(index, 1);
+                saveData();
+                renderHistory();
+                showToast('Сборка отменена');
+            });
+        }
+
+        function renderHistory() {
+            const filtered = data.history.filter(h => historyFilter === 'all' || h.type === historyFilter).sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date));
+            document.getElementById('tab-history').innerHTML = `
+                <div class="space-y-4 max-w-4xl mx-auto">
+                    <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                        ${[{ id: 'all', label: 'Все операции' }, { id: 'purchase', label: 'Закупки' }, { id: 'build', label: 'Сборки' }].map(f => `<button onclick="historyFilter='${f.id}';renderHistory()" class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-colors ${historyFilter === f.id ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'}">${f.label}</button>`).join('')}
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        ${filtered.length === 0 ? `<div class="py-12 text-center text-slate-500">История пуста.</div>` : `<div class="divide-y divide-slate-100">${filtered.map(item => {
+                            
+                            if (item.type === 'purchase') {
+                                return `
+                                <div class="p-4 hover:bg-slate-50 flex flex-col sm:flex-row justify-between gap-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="p-3 bg-emerald-100 text-emerald-600 rounded-xl shrink-0"><i class="ph-bold ph-trend-up text-xl"></i></div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-400">${item.date}</div>
+                                            <div class="font-bold text-slate-800">Поступление: ${escapeHTML(item.partName)}</div>
+                                            <div class="text-sm text-slate-600">+ ${formatQty(item.qty)} по ${formatMoney(item.price)}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+                                        <div class="font-bold text-emerald-600 text-lg">+${formatMoney(item.total)}</div>
+                                        <div class="flex gap-2">
+                                            <button onclick="editPurchase('${item.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors"><i class="ph-bold ph-pencil-simple mr-1"></i>Изменить</button>
+                                            <button onclick="deletePurchase('${item.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-lg transition-colors"><i class="ph-bold ph-trash mr-1"></i>Отменить</button>
+                                        </div>
+                                    </div>
+                                </div>`;
+                            }
+                            
+                            if (item.type === 'build') {
+                                return `
+                                <div class="p-4 hover:bg-slate-50 flex flex-col sm:flex-row justify-between gap-4">
+                                    <div class="flex items-start gap-4">
+                                        <div class="p-3 bg-orange-100 text-orange-600 rounded-xl shrink-0"><i class="ph-bold ph-wrench text-xl"></i></div>
+                                        <div>
+                                            <div class="text-xs font-bold text-slate-400">${item.date}</div>
+                                            <div class="font-bold text-slate-800">Сборка: ${escapeHTML(item.setName)}</div>
+                                            <div class="text-sm text-slate-600">${formatQty(item.qty)} шт. (по ${formatMoney(item.unitCost)})</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-start sm:items-end gap-2 shrink-0">
+                                        <div class="font-bold text-orange-600 text-lg">-${formatMoney(item.total)}</div>
+                                        <button onclick="deleteBuild('${item.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold rounded-lg transition-colors"><i class="ph-bold ph-trash mr-1"></i>Отменить сборку</button>
+                                    </div>
+                                </div>`;
+                            }
+
+                            return '';
+                        }).join('')}</div>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSettings() {
+            document.getElementById('tab-settings').innerHTML = `
+                <div class="max-w-2xl mx-auto space-y-6">
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex justify-between items-center gap-4"><div><h3 class="text-lg font-bold text-slate-800">Резервная копия</h3><p class="text-sm text-slate-500">Скачать файл JSON</p></div><button onclick="exportData()" class="bg-blue-50 hover:bg-blue-100 text-blue-700 px-5 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors"><i class="ph-bold ph-download-simple text-xl"></i> Скачать</button></div>
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex justify-between items-center gap-4"><div><h3 class="text-lg font-bold text-slate-800">Восстановить</h3><p class="text-sm text-slate-500">Загрузить файл JSON</p></div><label class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 py-3 rounded-xl font-bold cursor-pointer flex items-center gap-2 transition-colors"><i class="ph-bold ph-upload-simple text-xl"></i> Загрузить<input type="file" accept=".json" onchange="importData(event)" class="hidden" /></label></div>
+                    <div class="bg-red-50 p-6 rounded-3xl border border-red-100 flex justify-between items-center gap-4 mt-12"><div><h3 class="text-lg font-bold text-red-800">Сброс</h3><p class="text-sm text-red-600/80">Удалить все локальные данные</p></div><button onclick="clearAllData()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-xl font-bold flex items-center gap-2 transition-colors"><i class="ph-bold ph-trash text-xl"></i> Очистить всё</button></div>
+                </div>
+            `;
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify({ app: 'Учёт v2', data }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `backup-${getToday()}.json`;
+            a.click();
+            showToast('Скачано');
+            setNeedsBackup(false);
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    const d = parsed.data || parsed;
+                    let newHistory = Array.isArray(d.history) ? d.history : [];
+                    if (!d.history) {
+                        const arr = [];
+                        if (Array.isArray(d.purchases)) d.purchases.forEach(x => arr.push({ ...x, type: 'purchase' }));
+                        if (Array.isArray(d.builds)) d.builds.forEach(x => arr.push({ ...x, type: 'build' }));
+                        newHistory = arr.sort((a, b) => new Date(b.createdAt || b.date) - new Date(a.createdAt || a.date));
+                    }
+                    data = { parts: Array.isArray(d.parts) ? d.parts : [], sets: Array.isArray(d.sets) ? d.sets : [], history: newHistory };
+                    saveData();
+                    switchTab('home');
+                    showToast('Восстановлено');
+                    setNeedsBackup(false);
+                } catch (err) {
+                    showToast('Ошибка импорта');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function clearAllData() {
+            showConfirm('Очистка', 'Удалить всё?', () => {
+                data = { parts: [], sets: [], history: [] };
+                saveData();
+                renderSettings();
+                showToast('Удалено');
+                setNeedsBackup(false);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initPWA();
+            loadData();
+            switchTab('home');
+            if (needsBackup) setNeedsBackup(true);
+        });
+    </script>
+</body>
+</html>
